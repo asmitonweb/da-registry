@@ -1,0 +1,9 @@
+name: Trial check
+on:
+  push:
+    branches: ["trial-*"]
+jobs:
+  trial-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

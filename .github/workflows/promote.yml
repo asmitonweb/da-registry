@@ -1,5 +1,7 @@
 name: Promote branch
 on:
+  push:
+    branches: ["trial-*-develop"]
   workflow_dispatch:
     inputs:
       pull_request_number:
@@ -21,7 +23,7 @@ jobs:
     timeout-minutes: 3
     env:
       PROMOTION_PR: ${{ inputs.pull_request_number }}
-      PROMOTION_PAIRS: develop:staging staging:main
+      PROMOTION_PAIRS: trial-a-develop:trial-a-staging trial-b-develop:trial-b-staging trial-c-develop:trial-c-staging
       PROMOTION_JOB_NAME: promote-branch (manual button)
       GH_TOKEN: ${{ github.token }}
     steps:
